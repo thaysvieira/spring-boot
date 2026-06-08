@@ -1,5 +1,6 @@
 package com.amigoscode.order;
 
+import com.amigoscode.order.exception.OrderNotFoundException;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -19,7 +20,11 @@ public class OrderService {
     }
 
     public Optional<Order> getOrderById(Long id) {
-        return orderRepository.findById(id);
+        Optional<Order> order = orderRepository.findById(id);
+        if(order.isEmpty()){
+            throw new OrderNotFoundException(id);
+        }
+        return order;
     }
 
     public List<Order> getOrdersByStatus(String status) {
