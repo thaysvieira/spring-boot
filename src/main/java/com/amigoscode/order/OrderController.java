@@ -62,15 +62,15 @@ public class OrderController {
     public ResponseEntity<Void> updateOrder(
             @PathVariable Long id,
             @RequestBody Order order) {
-        order.setId(id);
-        orderService.updateOrder(order);
+        orderService.updateOrder(id,order);
         return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deleteOrder(@PathVariable Long id) {
-        boolean deleted = orderService.deleteOrder(id);
-        if (deleted) {
+        boolean existing = orderService.getOrderById(id).isEmpty();
+        if (existing) {
+            orderService.deleteOrder(id);
             return ResponseEntity.noContent().build();
         }
         return ResponseEntity.notFound().build();
